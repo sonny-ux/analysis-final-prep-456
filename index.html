@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Analysis — Chapters 4–6 Final Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="document.addEventListener('DOMContentLoaded',()=>{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});initAll();})"></script>
+<style>
+:root{
+  --bg:#fafaf8;--surface:#fff;--card:#fff;
+  --border:#e2ddd6;--border2:#ccc8c0;
+  --text:#1c1917;--muted:#78716c;--subtle:#a8a29e;
+  --ch4:#0e7490;--ch4bg:#ecfeff;--ch4bd:#a5f3fc;
+  --ch5:#9b1c1c;--ch5bg:#fff1f2;--ch5bd:#fecdd3;
+  --ch6:#166534;--ch6bg:#f0fdf4;--ch6bd:#bbf7d0;
+  --quiz:#7c3aed;--quizbg:#f5f3ff;--quizbd:#ddd6fe;
+  --prac:#b45309;--pracbg:#fffbeb;--pracbd:#fde68a;
+  --thmbg:#f0f9ff;--thmbd:#0284c7;
+  --defbg:#f0fdf4;--defbd:#16a34a;
+  --warnbg:#fff7ed;--warnbd:#ea580c;
+  --ctrbg:#fff1f2;--ctrbd:#e11d48;
+  --keybg:#fefce8;--keybd:#ca8a04;
+  --chnbg:#f8f8fc;--chnbd:#6366f1;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'EB Garamond',serif;font-size:17px;line-height:1.75;overflow-x:hidden;}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,248,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+.navs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.navs::-webkit-scrollbar{display:none;}
+.nt{flex-shrink:0;padding:12px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.nt:hover{color:var(--text);}
+.a4{color:var(--ch4);border-bottom-color:var(--ch4);}
+.a5{color:var(--ch5);border-bottom-color:var(--ch5);}
+.a6{color:var(--ch6);border-bottom-color:var(--ch6);}
+.aq{color:var(--quiz);border-bottom-color:var(--quiz);}
+.ap{color:var(--prac);border-bottom-color:var(--prac);}
+.pbar{height:2px;background:var(--border);}
+.pfill{height:100%;width:0%;transition:width .1s;}
+.page{display:none;padding-top:46px;min-height:100vh;}
+.page.active{display:block;}
+.hero{padding:32px 20px 26px;border-bottom:1px solid var(--border);}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border-radius:2px;margin-bottom:12px;}
+.hero h1{font-family:'Cinzel',serif;font-size:1.65rem;font-weight:600;line-height:1.2;margin-bottom:8px;}
+.hsub{font-size:.92rem;color:var(--muted);font-style:italic;}
+.sec{padding:24px 20px;border-bottom:1px solid var(--border);}
+.sec h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sn{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--subtle);}
+.prose{font-size:.93rem;line-height:1.8;margin-bottom:16px;}
+.prose p{margin-bottom:.65em;}
+.prose p:last-child{margin-bottom:0;}
+.box{border-radius:3px;padding:14px 17px;margin:9px 0;font-size:.9rem;line-height:1.75;}
+.bl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;font-weight:500;}
+.box p{margin-bottom:.45em;}
+.box p:last-child{margin-bottom:0;}
+.bthm{background:var(--thmbg);border-left:3px solid var(--thmbd);}
+.bthm .bl{color:var(--thmbd);}
+.bdef{background:var(--defbg);border-left:3px solid var(--defbd);}
+.bdef .bl{color:var(--defbd);}
+.bwarn{background:var(--warnbg);border-left:3px solid var(--warnbd);}
+.bwarn .bl{color:var(--warnbd);}
+.bctr{background:var(--ctrbg);border-left:3px solid var(--ctrbd);}
+.bctr .bl{color:var(--ctrbd);}
+.bkey{background:var(--keybg);border-left:3px solid var(--keybd);}
+.bkey .bl{color:var(--keybd);}
+.bchn{background:var(--chnbg);border-left:3px solid var(--chnbd);}
+.bchn .bl{color:var(--chnbd);}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:.82rem;}
+.cn{padding:4px 9px;border-radius:3px;background:var(--bg);border:1px solid var(--border);font-size:.83rem;}
+.ca{color:var(--subtle);font-size:.78rem;}
+.tc{border:1px solid var(--border);border-radius:4px;margin-bottom:8px;overflow:hidden;background:var(--card);}
+.tch{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;background:none;border:none;cursor:pointer;text-align:left;transition:background .12s;}
+.tch:hover,.tch.open{background:var(--bg);}
+.trn{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--subtle);flex-shrink:0;min-width:62px;}
+.ttt{flex:1;font-family:'EB Garamond',serif;font-size:.97rem;font-weight:500;}
+.tags{display:flex;gap:4px;flex-shrink:0;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:10px;font-weight:500;}
+.tcore{background:#fef3c7;color:#92400e;}
+.tname{background:#ede9fe;color:#5b21b6;}
+.texam{background:#fee2e2;color:#991b1b;}
+.tarr{font-size:.72rem;color:var(--subtle);transition:transform .15s;}
+.tch.open .tarr{transform:rotate(90deg);}
+.tcb{display:none;border-top:1px solid var(--border);}
+.tcb.open{display:block;}
+.itabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);overflow-x:auto;scrollbar-width:none;}
+.itabs::-webkit-scrollbar{display:none;}
+.itab{flex-shrink:0;padding:8px 13px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;transition:all .12s;}
+.itab:hover{color:var(--text);}
+.itab.active{color:var(--text);border-bottom-color:var(--text);}
+.tp{display:none;padding:16px 18px;}
+.tp.active{display:block;}
+.psteps{margin:8px 0;}
+.ps{display:flex;gap:12px;margin:6px 0;font-size:.9rem;}
+.psn{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--subtle);flex-shrink:0;min-width:20px;margin-top:2px;}
+/* Quiz */
+.qcard{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:14px;background:var(--card);}
+.qhdr{padding:14px 18px;background:var(--quizbg);border-bottom:1px solid var(--quizbd);}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--quiz);margin-bottom:6px;}
+.qtext{font-size:.93rem;line-height:1.7;}
+.qchoices{padding:12px 16px;display:grid;gap:6px;}
+.cbtn{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:3px;background:var(--card);text-align:left;font-family:'EB Garamond',serif;font-size:.9rem;line-height:1.5;cursor:pointer;transition:all .12s;display:flex;gap:10px;align-items:flex-start;}
+.cbtn:hover{background:var(--bg);border-color:var(--border2);}
+.cbtn.correct{background:#f0fdf4;border-color:#16a34a;}
+.cbtn.wrong{background:#fff1f2;border-color:#e11d48;}
+.cbtn.revealed{background:#f0fdf4;border-color:#16a34a;}
+.cl{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--subtle);flex-shrink:0;margin-top:1px;}
+.qfb{display:none;padding:12px 18px;border-top:1px solid var(--border);font-size:.88rem;line-height:1.7;}
+.qfb.show{display:block;}
+.fbok{background:#f0fdf4;}
+.qpbar{height:4px;background:var(--border);border-radius:2px;margin:14px 20px 6px;}
+.qpfill{height:100%;background:var(--quiz);border-radius:2px;transition:width .3s;}
+.qscore{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);text-align:center;margin:0 20px 14px;}
+/* Practice */
+.prcard{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:14px;background:var(--card);}
+.prhdr{padding:14px 18px;background:var(--pracbg);border-bottom:1px solid var(--pracbd);}
+.prnum{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--prac);margin-bottom:5px;}
+.prsrc{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--subtle);margin-top:4px;}
+.prbody{padding:14px 18px;}
+.hints{margin-top:10px;}
+.hbtn{display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--border);border-radius:3px;background:var(--bg);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .12s;margin-bottom:5px;width:100%;text-align:left;}
+.hbtn:hover{background:var(--surface);border-color:var(--border2);}
+.hc{display:none;padding:11px 13px;background:#fffbeb;border:1px solid #fde68a;border-radius:3px;font-size:.88rem;line-height:1.72;margin-bottom:5px;}
+.hc.show{display:block;}
+.hl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;color:#b45309;margin-bottom:4px;}
+.sol{display:none;padding:14px 15px;background:var(--defbg);border:1px solid var(--defbd);border-radius:3px;font-size:.88rem;line-height:1.75;}
+.sol.show{display:block;}
+.sol p{margin-bottom:.6em;}
+.sol p:last-child{margin-bottom:0;}
+@media(min-width:601px) and (max-width:1100px){
+  body{font-size:18px;}
+  .hero{padding:36px 32px 28px;}
+  .hero h1{font-size:1.85rem;}
+  .sec{padding:28px 32px;}
+  .tp{padding:20px 24px;}
+  .box{padding:16px 20px;font-size:.95rem;}
+  .tch{padding:15px 20px;min-height:52px;}
+  .trn{min-width:80px;font-size:10px;}
+  .ttt{font-size:1.02rem;}
+  .itab{padding:10px 16px;font-size:10px;}
+  .cbtn{padding:13px 16px;font-size:.95rem;min-height:50px;}
+  .nt{padding:14px 22px;font-size:11px;}
+  .page>.hero,.page>.sec,#qarea,#qarea .qcard,#parea,#parea .prcard{max-width:860px;margin-left:auto;margin-right:auto;}
+  .hero{max-width:none;}
+}
+@media(max-width:600px){body{font-size:16px;}.hero h1{font-size:1.35rem;}.sec{padding:18px 14px;}.tp{padding:14px;}}
+@media(max-width:1100px){.tch,.cbtn,.hbtn,.itab,.nt{-webkit-tap-highlight-color:transparent;}}
+.katex{font-size:1em;}
+.katex-display{margin:.45em 0;overflow-x:auto;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="navs">
+    <button class="nt a4" id="nt4" onclick="showPage('ch4')">Ch. 4 — Continuity</button>
+    <button class="nt" id="nt5" onclick="showPage('ch5')">Ch. 5 — Differentiation</button>
+    <button class="nt" id="nt6" onclick="showPage('ch6')">Ch. 6 — Integration</button>
+    <button class="nt" id="ntq" onclick="showPage('quiz')">Strategy Trainer</button>
+    <button class="nt" id="ntp" onclick="showPage('prac')">Practice Problems</button>
+  </div>
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+</nav>
+
+<!-- ══════════ CHAPTER 4 ══════════ -->
+<div class="page active" id="page-ch4">
+<div class="hero" style="border-left:4px solid var(--ch4)">
+  <div class="badge" style="background:var(--ch4bg);color:var(--ch4)">Chapter 4</div>
+  <h1>Continuity</h1>
+  <p class="hsub">Sequential criterion, compactness + continuity, IVT, uniform continuity, and monotone functions</p>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">04.00</span> Chapter Architecture</h2>
+  <div class="prose"><p>Chapter 4 is where the abstract topology of Chapter 2 pays dividends. The three big theorems — the Extreme Value Theorem, Uniform Continuity on compact sets, and the Intermediate Value Theorem — all follow from the same two facts: compact sets and connected sets are preserved by continuous functions. Learn these two structural results and the named theorems become immediate corollaries.</p></div>
+  <div class="chain">
+    <div class="cn">$f$ continuous, $X$ compact</div><span class="ca">⟹</span>
+    <div class="cn">$f(X)$ compact (Thm 4.14)</div><span class="ca">⟹</span>
+    <div class="cn">EVT (Thm 4.16)</div><span class="ca">+</span>
+    <div class="cn">Uniform Cont. (Thm 4.19)</div>
+  </div>
+  <div class="chain" style="margin-top:6px">
+    <div class="cn">$f$ continuous, $E$ connected</div><span class="ca">⟹</span>
+    <div class="cn">$f(E)$ connected (Thm 4.22)</div><span class="ca">⟹</span>
+    <div class="cn">IVT (Thm 4.23)</div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">04.01</span> Continuity: Sequential Criterion and Topological Characterization</h2>
+  <div class="prose"><p>There are three equivalent ways to see continuity: the $\varepsilon$-$\delta$ definition, the sequential criterion, and the topological characterization via preimages. On exams the sequential criterion is often the most efficient: to show $f$ is not continuous at $p$, exhibit a sequence $x_n \to p$ with $f(x_n) \not\to f(p)$.</p></div>
+
+  <div class="tc" id="t41">
+    <button class="tch" onclick="T('t41')">
+      <span class="trn">Thm 4.2/4.6/4.8</span>
+      <span class="ttt">Sequential Criterion; Continuity via Preimages</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t41b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t41','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t41','ex')">Applications</button>
+        <button class="itab" onclick="ST(this,'t41','fail')">Failures</button>
+      </div>
+      <div class="tp active" data-c="t41" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 4.2 — Sequential Criterion for Limits</div>
+          <p>$\lim_{x \to p} f(x) = q$ if and only if $f(p_n) \to q$ for every sequence $\{p_n\}$ in $E$ with $p_n \neq p$ and $p_n \to p$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 4.6 — Sequential Criterion for Continuity</div>
+          <p>At a limit point $p \in E$: $f$ is continuous at $p$ if and only if $\lim_{x \to p} f(x) = f(p)$, i.e., $x_n \to p$ implies $f(x_n) \to f(p)$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 4.8 — Topological Criterion</div>
+          <p>$f: X \to Y$ is continuous on $X$ if and only if $f^{-1}(V)$ is open in $X$ for every open set $V$ in $Y$.</p>
+          <p style="margin-top:6px"><strong>Corollary:</strong> $f$ continuous iff $f^{-1}(C)$ is closed for every closed $C$ in $Y$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t41" data-t="ex">
+        <div class="box bdef"><div class="bl">Using Sequential Criterion to Disprove Continuity</div>
+          <p>PS6 Ex.8.2: $g(x) = 0$ for $x \in \mathbb{Q}$, $g(x) = x$ for $x \in \mathbb{R} \setminus \mathbb{Q}$. At $x = 1$: take $q_n \in \mathbb{Q}$ with $q_n \to 1$. Then $g(q_n) = 0 \not\to 1 = g(1)$. Not continuous at $x = 1$. But at $x = 0$: both rational and irrational sequences give $g(x_n) \to 0 = g(0)$. Continuous only at $x = 0$.</p>
+        </div>
+        <div class="box bdef" style="margin-top:6px"><div class="bl">Using Topological Criterion</div>
+          <p>To show $f$ is continuous: show preimages of open sets are open. To show discontinuous: find an open set whose preimage is not open. Often easier than $\varepsilon$-$\delta$ for abstract spaces.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t41" data-t="fail">
+        <div class="box bctr"><div class="bl">Failure — Symmetric Limit $\neq$ Two-Sided Limit</div>
+          <p>PS7 Ex. context (Rudin Ch4 Ex.1): $\lim_{h\to 0}[f(x+h) - f(x-h)] = 0$ does NOT imply $f$ is continuous. The function $f(x) = 1$ for $x \geq 0$ and $f(x) = 0$ for $x < 0$ satisfies the symmetric condition at $x = 0$ but is discontinuous there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">04.02</span> Continuity and Compactness: EVT and Uniform Continuity</h2>
+  <div class="prose"><p>These are the most important applications of compactness in analysis. The Extreme Value Theorem says continuous functions on compact sets attain their bounds — the proof is a one-liner once you know that continuous images of compact sets are compact. Uniform continuity says the $\delta$ in the $\varepsilon$-$\delta$ definition can be chosen independently of the point.</p></div>
+
+  <div class="tc" id="t42">
+    <button class="tch" onclick="T('t42')">
+      <span class="trn">Thm 4.14/4.16</span>
+      <span class="ttt">Continuous Image of Compact is Compact; Extreme Value Theorem</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t42b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t42','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t42','proof')">Proof Chain</button>
+        <button class="itab" onclick="ST(this,'t42','fail')">Failure</button>
+      </div>
+      <div class="tp active" data-c="t42" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 4.14 — Continuous Image of Compact</div>
+          <p>If $f: X \to Y$ is continuous and $X$ is compact, then $f(X)$ is compact.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 4.16 — Extreme Value Theorem</div>
+          <p>If $f$ is a continuous real function on a compact metric space $X$, then $f$ attains its maximum and minimum: $\exists p, q \in X$ such that $f(q) \leq f(x) \leq f(p)$ for all $x \in X$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t42" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof Chain for EVT</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>$X$ compact, $f$ continuous $\Rightarrow$ $f(X)$ compact (Thm 4.14). Proof: pull back any open cover of $f(X)$ via $f^{-1}$; these preimages are open (Thm 4.8) and cover $X$; extract finite subcover; push forward.</span></div>
+            <div class="ps"><span class="psn">2</span><span>$f(X)$ compact in $\mathbb{R}$ $\Rightarrow$ $f(X)$ closed and bounded (Heine-Borel, Thm 2.41).</span></div>
+            <div class="ps"><span class="psn">3</span><span>$f(X)$ closed and bounded $\Rightarrow$ $M = \sup f(X)$ exists (LUB) and $M \in f(X)$ (Thm 2.28 + closed). So $\exists p$: $f(p) = M$.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tp" data-c="t42" data-t="fail">
+        <div class="box bctr"><div class="bl">Failure Without Compactness</div>
+          <p>$f(x) = x$ on $(0,1)$: continuous, bounded, but attains neither sup nor inf ($f$ approaches 0 and 1 but never reaches them). The domain $(0,1)$ is not compact.</p>
+        </div>
+        <div class="box bctr" style="margin-top:6px"><div class="bl">Failure Without Continuity</div>
+          <p>$f: [0,1] \to \mathbb{R}$ defined by $f(x) = 1/x$ for $x > 0$ and $f(0) = 0$: not continuous at 0, not bounded above on $[0,1]$. Compact domain alone is not enough.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="t43">
+    <button class="tch" onclick="T('t43')">
+      <span class="trn">Thm 4.19</span>
+      <span class="ttt">Continuous on Compact ⟹ Uniformly Continuous</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t43b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t43','stmt')">Statement</button>
+        <button class="itab" onclick="ST(this,'t43','hyp')">Key Idea</button>
+        <button class="itab" onclick="ST(this,'t43','fail')">Failure + PS7</button>
+      </div>
+      <div class="tp active" data-c="t43" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definition 4.18 — Uniform Continuity</div>
+          <p>$f: X \to Y$ is uniformly continuous if: $\forall \varepsilon > 0,\ \exists \delta > 0$: $d_X(p,q) < \delta \Rightarrow d_Y(f(p),f(q)) < \varepsilon$, with $\delta$ depending only on $\varepsilon$, not on $p$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 4.19</div>
+          <p>Let $f: X \to Y$ be continuous and $X$ compact. Then $f$ is uniformly continuous on $X$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t43" data-t="hyp">
+        <div class="box bkey"><div class="bl">Why Compactness Is Essential in the Proof</div>
+          <p>For each $p \in X$, continuity gives some $\phi(p) > 0$ (the local $\delta$). The open sets $J(p) = \{q: d(p,q) < \frac{1}{2}\phi(p)\}$ form an open cover of $X$. Compactness extracts a finite subcover $J(p_1), \ldots, J(p_n)$. Set $\delta = \frac{1}{2}\min\{\phi(p_1), \ldots, \phi(p_n)\} > 0$. Finiteness is essential: the min of a finite set of positive numbers is positive; the inf of an infinite collection might be zero.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t43" data-t="fail">
+        <div class="box bctr"><div class="bl">PS7 Ex.1 — $f(x) = x^2$ on $\mathbb{R}_{\geq 0}$: Continuous but NOT Uniformly Continuous</div>
+          <p>For any $\delta > 0$, choose large $x$ with $|f(x+\delta/2) - f(x)| = |x\delta + \delta^2/4| > 1$ (take $x > 1/\delta$). So no single $\delta$ works for all points. The domain $\mathbb{R}_{\geq 0}$ is not compact.</p>
+        </div>
+        <div class="box bctr" style="margin-top:6px"><div class="bl">PS7 Ex.1 — $g(x) = \sqrt{x}$ on $\mathbb{R}_{\geq 0}$: Uniformly Continuous but NOT Lipschitz</div>
+          <p>Uniform continuity: $|\sqrt{x} - \sqrt{y}| = \frac{|x-y|}{\sqrt{x}+\sqrt{y}} \leq \sqrt{|x-y|}$. Take $\delta = \varepsilon^2$. But near 0: $|\sqrt{x} - \sqrt{0}|/|x - 0| = 1/\sqrt{x} \to \infty$. No Lipschitz constant $L$ with $|g(x)-g(y)| \leq L|x-y|$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">04.03</span> Continuity and Connectedness: IVT</h2>
+  <div class="prose"><p>The Intermediate Value Theorem is a corollary of two facts we already know: continuous images of connected sets are connected (Thm 4.22), and connected subsets of $\mathbb{R}$ are intervals (Thm 2.47). The proof is elegant — no $\varepsilon$-$\delta$ needed.</p></div>
+
+  <div class="tc" id="t44">
+    <button class="tch" onclick="T('t44')">
+      <span class="trn">Thm 4.22/4.23</span>
+      <span class="ttt">Connected Image; Intermediate Value Theorem</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t44b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t44','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t44','proof')">Proof Chain</button>
+        <button class="itab" onclick="ST(this,'t44','chain')">Applications</button>
+      </div>
+      <div class="tp active" data-c="t44" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 4.22 — Connected Image</div>
+          <p>If $f: X \to Y$ is continuous and $E \subseteq X$ is connected, then $f(E)$ is connected.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 4.23 — Intermediate Value Theorem</div>
+          <p>Let $f$ be a continuous real function on $[a,b]$. If $f(a) < c < f(b)$, then $\exists x \in (a,b)$: $f(x) = c$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t44" data-t="proof">
+        <div class="box bkey"><div class="bl">One-Line Proof of IVT via Connectedness</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>$[a,b]$ is connected (Thm 2.47 — it has the betweenness property).</span></div>
+            <div class="ps"><span class="psn">2</span><span>$f$ continuous $\Rightarrow$ $f([a,b])$ is connected (Thm 4.22).</span></div>
+            <div class="ps"><span class="psn">3</span><span>Connected subsets of $\mathbb{R}$ are intervals (Thm 2.47). So $f([a,b])$ is an interval containing both $f(a)$ and $f(b)$, hence all values between them.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tp" data-c="t44" data-t="chain">
+        <div class="box bchn"><div class="bl">Classic IVT Applications</div>
+          <p><strong>Fixed point (Rudin Ex.14):</strong> If $f:[0,1]\to[0,1]$ is continuous, $\exists x: f(x) = x$. Proof: apply IVT to $g(x) = f(x) - x$; $g(0) \geq 0$ and $g(1) \leq 0$.</p>
+          <p style="margin-top:6px"><strong>Root finding:</strong> If $f$ is continuous and $f(a) < 0 < f(b)$, then $f$ has a root in $(a,b)$.</p>
+          <p style="margin-top:6px"><strong>MVT setup:</strong> IVT is used in the proof of the Intermediate Value Property for derivatives (Darboux's theorem): derivatives need not be continuous, but they satisfy IVT.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">04.04</span> Monotone Functions and Discontinuities</h2>
+  <div class="prose"><p>A monotone function on $(a,b)$ has one-sided limits everywhere. Its discontinuities — necessarily of the first kind (jump discontinuities) — form a countable set. The proof uses a beautiful injection into $\mathbb{Q}$, illustrating how countability arguments appear in analysis.</p></div>
+
+  <div class="tc" id="t45">
+    <button class="tch" onclick="T('t45')">
+      <span class="trn">Thm 4.29/4.30</span>
+      <span class="ttt">Monotone Functions Have at Most Countably Many Discontinuities</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t45b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t45','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t45','proof')">Proof Idea</button>
+      </div>
+      <div class="tp active" data-c="t45" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 4.29 — One-Sided Limits Exist</div>
+          <p>If $f$ is monotonically increasing on $(a,b)$, then $f(x+)$ and $f(x-)$ exist at every point $x$, and $f(x-) \leq f(x) \leq f(x+)$. <strong>Corollary:</strong> Monotone functions have no discontinuities of the second kind.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 4.30 — Countable Discontinuities (PS7 Ex.2)</div>
+          <p>If $f$ is monotone on $(a,b)$, the set of points at which $f$ is discontinuous is at most countable.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t45" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof Idea — Inject Discontinuities into ℚ</div>
+          <p>Assume $f$ is increasing. At each discontinuity $x$, we have $f(x-) < f(x+)$ (a gap). The density of $\mathbb{Q}$ (Thm 1.20b) gives a rational $r(x)$ with $f(x-) < r(x) < f(x+)$. If $x_1 < x_2$ are two discontinuities: $f(x_1+) \leq f(x_2-)$ (since $f$ is increasing), so $r(x_1) < f(x_1+) \leq f(x_2-) < r(x_2)$. Thus $x \mapsto r(x)$ is injective into $\mathbb{Q}$, and $\mathbb{Q}$ is countable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">04.05</span> Critical Counterexamples for Ch. 4</h2>
+  <div class="box bctr"><div class="bl">Continuous but NOT Uniformly Continuous (on non-compact domain)</div>
+    <p>$f(x) = x^2$ on $\mathbb{R}$ or $f(x) = \sin(1/x)$ on $(0,1)$. PS7 Ex.1: $f(x) = x^2$ on $\mathbb{R}_{\geq 0}$.</p>
+  </div>
+  <div class="box bctr" style="margin-top:6px"><div class="bl">IVT Does NOT Imply Continuity (Rudin Ch4 Ex.19)</div>
+    <p>A function can have the intermediate value property (IVT) without being continuous. But a continuous function always has IVP. The converse fails.</p>
+  </div>
+  <div class="box bctr" style="margin-top:6px"><div class="bl">Pointwise Limit of Continuous Functions Need NOT Be Continuous (PS7 Ex.3)</div>
+    <p>$f_n(x) = x^n$ on $[0,1]$: each $f_n$ is continuous, but $f_n \to f$ where $f(x) = 0$ for $x \in [0,1)$ and $f(1) = 1$. Pointwise limit is discontinuous. Need uniform convergence (Chapter 7).</p>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ CHAPTER 5 ══════════ -->
+<div class="page" id="page-ch5">
+<div class="hero" style="border-left:4px solid var(--ch5)">
+  <div class="badge" style="background:var(--ch5bg);color:var(--ch5)">Chapter 5</div>
+  <h1>Differentiation</h1>
+  <p class="hsub">Chain rule, Rolle, Mean Value Theorem, L'Hôpital, Taylor's theorem, and monotonicity</p>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">05.00</span> Chapter Architecture</h2>
+  <div class="prose"><p>Chapter 5 is the most exam-dense chapter. The Mean Value Theorem is the master tool — an enormous range of problems reduce to "apply MVT to a cleverly constructed auxiliary function." Taylor's theorem is MVT applied repeatedly. Recognize that almost every quantitative bound on a function or its increments comes from MVT.</p></div>
+  <div class="chain">
+    <div class="cn">Rolle's Theorem</div><span class="ca">⟹</span>
+    <div class="cn">MVT (Thm 5.10)</div><span class="ca">⟹</span>
+    <div class="cn">Cauchy MVT (Thm 5.11)</div><span class="ca">⟹</span>
+    <div class="cn">L'Hôpital (Thm 5.13)</div>
+  </div>
+  <div class="chain" style="margin-top:6px">
+    <div class="cn">MVT (repeated)</div><span class="ca">⟹</span>
+    <div class="cn">Taylor's Theorem (Thm 5.15)</div>
+  </div>
+  <div class="box bwarn" style="margin-top:10px"><div class="bl">The Master Pattern</div>
+    <p>When asked to bound $|f(x) - f(y)|$ or show $f$ is constant/monotone: <strong>try MVT on $f$ or on an auxiliary function $g(x) = f(x) - h(x)$</strong>. This converts a global statement into a local one about $f'$.</p>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">05.01</span> The Derivative and Algebra of Derivatives</h2>
+  <div class="prose"><p>The derivative is defined as a limit of difference quotients. The key immediate result is that differentiability implies continuity — but not vice versa. The algebraic rules (product, quotient, chain) follow from the definition.</p></div>
+
+  <div class="tc" id="t51">
+    <button class="tch" onclick="T('t51')">
+      <span class="trn">Thm 5.2/5.3/5.5</span>
+      <span class="ttt">Differentiable ⟹ Continuous; Algebra of Derivatives; Chain Rule</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t51b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t51','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t51','ex')">PS7 Ex.8</button>
+        <button class="itab" onclick="ST(this,'t51','fail')">Failure</button>
+      </div>
+      <div class="tp active" data-c="t51" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definition 5.1 — Derivative</div>
+          <p>$f'(x) = \lim_{t \to x} \frac{f(t) - f(x)}{t - x}$ whenever this limit exists.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 5.2 — Differentiable ⟹ Continuous</div>
+          <p>If $f'(x)$ exists, then $f$ is continuous at $x$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Theorem 5.3 — Algebra of Derivatives</div>
+          <p>$(f+g)' = f' + g'$,\ $(fg)' = f'g + fg'$,\ $(f/g)' = (f'g - fg')/g^2$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Theorem 5.5 — Chain Rule (PS7 Ex.8)</div>
+          <p>If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then $(f \circ g)'(x) = f'(g(x)) \cdot g'(x)$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t51" data-t="ex">
+        <div class="box bdef"><div class="bl">PS7 Ex.8 — Chain Rule and $h(x) = x^q$ for $q \in \mathbb{Q}$</div>
+          <p>Write $q = m/n$, so $h(x) = x^{m/n} = (x^{1/n})^m$. By chain rule: $h'(x) = m(x^{1/n})^{m-1} \cdot \frac{1}{n} x^{1/n - 1} = \frac{m}{n} x^{m/n - 1} = qx^{q-1}$. This uses: $f(u) = u^m$ has $f'(u) = mu^{m-1}$, and $g(x) = x^{1/n}$ has $g'(x) = \frac{1}{n}x^{1/n-1}$ (from the definition of nth root differentiability).</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t51" data-t="fail">
+        <div class="box bctr"><div class="bl">Converse Fails: Continuous Does NOT Imply Differentiable</div>
+          <p>$f(x) = |x|$ is continuous everywhere but not differentiable at $x = 0$ (left derivative $= -1$, right derivative $= +1$). The Weierstrass function is continuous everywhere and differentiable nowhere.</p>
+        </div>
+        <div class="box bctr" style="margin-top:6px"><div class="bl">Differentiable Does NOT Mean Derivative is Continuous</div>
+          <p>$f(x) = x^2 \sin(1/x)$ for $x \neq 0$, $f(0) = 0$: differentiable everywhere, but $f'$ is not continuous at 0. This is why continuous differentiability ($C^1$) is a stronger condition than just differentiability.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">05.02</span> Rolle's Theorem and the Mean Value Theorem</h2>
+  <div class="prose"><p>Rolle's theorem is the special case of MVT where $f(a) = f(b)$. MVT is then Rolle applied to the auxiliary function $g(x) = f(x) - \frac{f(b)-f(a)}{b-a}(x-a)$. The Generalized (Cauchy) MVT is the version needed to prove L'Hôpital's rule.</p></div>
+
+  <div class="tc" id="t52">
+    <button class="tch" onclick="T('t52')">
+      <span class="trn">Thm 5.9/5.10/5.11</span>
+      <span class="ttt">Rolle; Mean Value Theorem; Cauchy MVT</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t52b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t52','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t52','hyp')">Hypotheses</button>
+        <button class="itab" onclick="ST(this,'t52','ex')">Applications</button>
+        <button class="itab" onclick="ST(this,'t52','chain')">Chains To</button>
+      </div>
+      <div class="tp active" data-c="t52" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 5.9 — Rolle's Theorem</div>
+          <p>If $f: [a,b] \to \mathbb{R}$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a) = f(b)$, then $\exists c \in (a,b)$: $f'(c) = 0$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Theorem 5.10 — Mean Value Theorem</div>
+          <p>If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then $\exists c \in (a,b)$: $$f(b) - f(a) = f'(c)(b-a).$$</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Theorem 5.11 — Generalized (Cauchy) MVT</div>
+          <p>If $f, g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then $\exists c \in (a,b)$: $$[f(b)-f(a)]g'(c) = [g(b)-g(a)]f'(c).$$</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t52" data-t="hyp">
+        <div class="box bkey"><div class="bl">Hypotheses and Why Each Matters</div>
+          <p><strong>Continuous on $[a,b]$:</strong> Need EVT to guarantee max/min are attained. If only continuous on $(a,b)$, the extreme values might not be attained.</p>
+          <p style="margin-top:6px"><strong>Differentiable on $(a,b)$:</strong> Need interior differentiability. At endpoints, continuity suffices (one-sided limits work).</p>
+        </div>
+        <div class="box bkey" style="margin-top:6px"><div class="bl">Proof of MVT via Rolle</div>
+          <p>Let $h(x) = f(x) - f(a) - \frac{f(b)-f(a)}{b-a}(x-a)$. Then $h$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $h(a) = h(b) = 0$. By Rolle, $\exists c$: $h'(c) = 0$, i.e., $f'(c) = \frac{f(b)-f(a)}{b-a}$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t52" data-t="ex">
+        <div class="box bdef"><div class="bl">PS7 Ex.4 — $|f(x)-f(y)| \leq (x-y)^2$ implies $f$ constant</div>
+          <p>For any $x, y$ with $x \neq y$: $\left|\frac{f(x)-f(y)}{x-y}\right| \leq |x-y|$. Take $y \to x$: $|f'(x)| \leq 0$, so $f'(x) = 0$ for all $x$. By MVT (or directly): $f(b) - f(a) = f'(c)(b-a) = 0$. So $f$ is constant.</p>
+        </div>
+        <div class="box bdef" style="margin-top:6px"><div class="bl">PS7 Ex.7 — $f' \geq 0$ iff $f$ monotonically increasing</div>
+          <p>$(\Rightarrow)$: If $x < y$, MVT gives $f(y) - f(x) = f'(c)(y-x) \geq 0$. $(\Leftarrow)$: If $f$ is increasing, then for $t > x$: $\frac{f(t)-f(x)}{t-x} \geq 0$; take $t \to x$: $f'(x) \geq 0$.</p>
+        </div>
+        <div class="box bdef" style="margin-top:6px"><div class="bl">Bounding differences</div>
+          <p>If $|f'(x)| \leq M$ on $[a,b]$, then MVT gives $|f(x) - f(y)| \leq M|x-y|$ ($f$ is $M$-Lipschitz). This is the standard technique to prove Lipschitz continuity.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t52" data-t="chain">
+        <div class="box bchn"><div class="bl">MVT → Everything in Ch.5</div>
+          <p><strong>→ Monotonicity:</strong> $f' > 0$ on $(a,b)$ $\Rightarrow$ $f$ strictly increasing (via MVT).</p>
+          <p><strong>→ Constant functions:</strong> $f' = 0$ on $(a,b)$ $\Rightarrow$ $f$ constant (via MVT).</p>
+          <p><strong>→ L'Hôpital:</strong> Cauchy MVT is used directly in the proof.</p>
+          <p><strong>→ Taylor:</strong> MVT applied $(n+1)$ times gives the error bound $R_n$.</p>
+          <p><strong>→ Lipschitz bounds:</strong> $|f'| \leq M$ $\Rightarrow$ $|f(x)-f(y)| \leq M|x-y|$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">05.03</span> L'Hôpital's Rule and Taylor's Theorem</h2>
+  <div class="prose"><p>L'Hôpital converts a $0/0$ or $\infty/\infty$ indeterminate form into a derivative ratio. Taylor's theorem gives a polynomial approximation with an explicit error bound — one of the most important quantitative tools in analysis.</p></div>
+
+  <div class="tc" id="t53">
+    <button class="tch" onclick="T('t53')">
+      <span class="trn">Thm 5.13</span>
+      <span class="ttt">L'Hôpital's Rule</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t53b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t53','stmt')">Statement</button>
+        <button class="itab" onclick="ST(this,'t53','hyp')">Hypotheses</button>
+        <button class="itab" onclick="ST(this,'t53','fail')">Common Pitfalls</button>
+      </div>
+      <div class="tp active" data-c="t53" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 5.13 — L'Hôpital's Rule</div>
+          <p>Suppose $f, g$ are differentiable on $(a,b)$, $g'(x) \neq 0$, and $\frac{f'(x)}{g'(x)} \to A$ as $x \to a$. If either (i) $f(a) = g(a) = 0$ (or one-sided limits are 0), or (ii) $g(x) \to \infty$ as $x \to a$, then $\frac{f(x)}{g(x)} \to A$ as $x \to a$.</p>
+        </div>
+        <div class="box bkey" style="margin-top:7px"><div class="bl">Proof Idea via Cauchy MVT</div>
+          <p>For the $0/0$ case: $\frac{f(x)}{g(x)} = \frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f'(c)}{g'(c)}$ for some $c$ between $x$ and $a$ (Cauchy MVT). As $x \to a$, $c \to a$, so $\frac{f'(c)}{g'(c)} \to A$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t53" data-t="hyp">
+        <div class="box bkey"><div class="bl">All Hypotheses Are Necessary</div>
+          <p><strong>Need $f'(x)/g'(x)$ to have a limit:</strong> If the derivative ratio oscillates, L'Hôpital does not apply even if the original limit exists.</p>
+          <p style="margin-top:6px"><strong>Need $0/0$ or $\infty/\infty$ form:</strong> L'Hôpital does NOT apply to $0/\infty$, $1^\infty$, $\infty - \infty$ etc. directly — these need algebraic manipulation first.</p>
+          <p style="margin-top:6px"><strong>Need $g'(x) \neq 0$:</strong> Otherwise Cauchy MVT step fails.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t53" data-t="fail">
+        <div class="box bctr"><div class="bl">L'Hôpital Applied When It Doesn't Apply</div>
+          <p>$\lim_{x \to 0} \frac{x^2 \sin(1/x)}{\sin x}$: numerator $\to 0$, denominator $\to 0$. But differentiating numerator gives $2x\sin(1/x) - \cos(1/x)$ which has no limit. Yet the original limit is $\lim x \cdot \frac{x\sin(1/x)}{\sin x} = 0$. L'Hôpital fails to apply; direct estimation works.</p>
+        </div>
+        <div class="box bctr" style="margin-top:6px"><div class="bl">Circular Use</div>
+          <p>Using L'Hôpital to compute $\lim_{x\to 0} \sin(x)/x = \lim_{x\to 0} \cos(x)/1 = 1$ is circular if the derivative of $\sin$ was established using this limit. In a rigorous course, you must prove $(\sin x)' = \cos x$ independently.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="t54">
+    <button class="tch" onclick="T('t54')">
+      <span class="trn">Thm 5.15</span>
+      <span class="ttt">Taylor's Theorem</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t54b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t54','stmt')">Statement</button>
+        <button class="itab" onclick="ST(this,'t54','ex')">Applications</button>
+        <button class="itab" onclick="ST(this,'t54','proof')">Proof Idea</button>
+      </div>
+      <div class="tp active" data-c="t54" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 5.15 — Taylor's Theorem (with Lagrange Remainder)</div>
+          <p>Suppose $f^{(n-1)}$ is continuous on $[a,b]$ and $f^{(n)}$ exists on $(a,b)$. For $\alpha, \beta \in [a,b]$: $$f(\beta) = \sum_{k=0}^{n-1} \frac{f^{(k)}(\alpha)}{k!}(\beta-\alpha)^k + R_n(\alpha,\beta),$$ where the Lagrange remainder is $R_n(\alpha,\beta) = \frac{f^{(n)}(c)}{n!}(\beta-\alpha)^n$ for some $c$ between $\alpha$ and $\beta$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t54" data-t="ex">
+        <div class="box bdef"><div class="bl">Taylor's Theorem in Practice</div>
+          <p><strong>Bounding the error:</strong> If $|f^{(n)}(x)| \leq M$ on $[a,b]$, then $|R_n(\alpha,\beta)| \leq \frac{M}{n!}|\beta-\alpha|^n$. As $n \to \infty$ this $\to 0$ for functions like $e^x$, $\sin x$, $\cos x$.</p>
+          <p style="margin-top:6px"><strong>Proving a limit via Taylor:</strong> $\lim_{h\to 0}\frac{f(a+h)-f(a)}{h} = f'(a)$ follows immediately from $n=1$ Taylor with Lagrange remainder.</p>
+          <p style="margin-top:6px"><strong>Second derivative test:</strong> If $f'(a) = 0$ and $f''(a) > 0$, Taylor with $n=2$ shows $f(\alpha) > f(a)$ for $\alpha$ near $a$ (local minimum).</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t54" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof Idea — MVT Applied Repeatedly</div>
+          <p>Define $Q$ so that $f(\beta) = P_{n-1}(\beta) + Q(\beta-\alpha)^n$ where $P_{n-1}$ is the Taylor polynomial. Define $g(t) = f(\beta) - P_{n-1}(t;\beta) - Q(\beta-t)^n$ where $P_{n-1}(t;\beta)$ expands around $t$. Then $g(\beta) = 0$ and $g(\alpha) = 0$. Apply Rolle (or MVT) repeatedly $n$ times to find $c$ where $g^{(n)}(c) = 0$, yielding $Q = \frac{f^{(n)}(c)}{n!}$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ CHAPTER 6 ══════════ -->
+<div class="page" id="page-ch6">
+<div class="hero" style="border-left:4px solid var(--ch6)">
+  <div class="badge" style="background:var(--ch6bg);color:var(--ch6)">Chapter 6</div>
+  <h1>The Riemann–Stieltjes Integral</h1>
+  <p class="hsub">Darboux criterion, integrability conditions, FTC, integration by parts, and the Lebesgue criterion</p>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">06.00</span> Chapter Architecture</h2>
+  <div class="prose"><p>Chapter 6 formalizes integration via Darboux upper/lower sums. The key insight is the Riemann criterion: $f$ is integrable iff upper and lower sums can be made arbitrarily close. The chapter culminates in the Fundamental Theorem of Calculus, which ties together integration and differentiation, and the Lebesgue criterion which gives the definitive characterization of integrability.</p></div>
+  <div class="chain">
+    <div class="cn">$f$ continuous on $[a,b]$</div><span class="ca">⟹</span>
+    <div class="cn">$f$ integrable (Thm 6.8)</div>
+  </div>
+  <div class="chain" style="margin-top:6px">
+    <div class="cn">$f$ monotone on $[a,b]$</div><span class="ca">⟹</span>
+    <div class="cn">$f$ integrable (Thm 6.9)</div>
+  </div>
+  <div class="chain" style="margin-top:6px">
+    <div class="cn">$f$ bounded, disc. set measure zero</div><span class="ca">⟺</span>
+    <div class="cn">$f$ Riemann integrable (Lebesgue, PS8)</div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">06.01</span> Definition and Riemann Criterion</h2>
+  <div class="prose"><p>The Darboux approach defines the integral via upper and lower sums, avoiding the need to choose specific sample points. The Riemann criterion — that $f$ is integrable iff $U(P,f) - L(P,f) < \varepsilon$ for some partition $P$ — is the main tool for proving integrability.</p></div>
+
+  <div class="tc" id="t61">
+    <button class="tch" onclick="T('t61')">
+      <span class="trn">Thm 6.6</span>
+      <span class="ttt">Riemann Integrability Criterion (Darboux)</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t61b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t61','stmt')">Statement</button>
+        <button class="itab" onclick="ST(this,'t61','ex')">PS8 Ex.1</button>
+      </div>
+      <div class="tp active" data-c="t61" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definitions — Darboux Sums</div>
+          <p>For partition $P = \{x_0,\ldots,x_n\}$ of $[a,b]$, with $M_i = \sup_{[x_{i-1},x_i]} f$ and $m_i = \inf_{[x_{i-1},x_i]} f$:</p>
+          <p>$U(P,f) = \sum M_i \Delta x_i$ (upper sum), $L(P,f) = \sum m_i \Delta x_i$ (lower sum).</p>
+          <p>$\overline{\int} f = \inf_P U(P,f)$,\ $\underline{\int} f = \sup_P L(P,f)$.</p>
+          <p>$f$ is <strong>Riemann integrable</strong> if $\overline{\int} f = \underline{\int} f =: \int_a^b f$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 6.6 — Riemann Criterion</div>
+          <p>$f$ is Riemann integrable on $[a,b]$ if and only if: for every $\varepsilon > 0$, $\exists$ partition $P$ such that $U(P,f) - L(P,f) < \varepsilon$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t61" data-t="ex">
+        <div class="box bdef"><div class="bl">PS8 Ex.1 — $\int_0^c x\,dx$ via Darboux Sums</div>
+          <p>Use uniform partition $P_n$: $x_i = ic/n$, so $\Delta x_i = c/n$. On $[x_{i-1}, x_i]$: $M_i = ic/n$, $m_i = (i-1)c/n$.</p>
+          <p>$U(P_n, f) = \sum_{i=1}^n \frac{ic}{n}\cdot\frac{c}{n} = \frac{c^2}{n^2}\cdot\frac{n(n+1)}{2} = \frac{c^2(n+1)}{2n} \to \frac{c^2}{2}$.</p>
+          <p>$L(P_n, f) = \frac{c^2(n-1)}{2n} \to \frac{c^2}{2}$. Since $U - L = c^2/n \to 0$, $f$ is integrable and $\int_0^c x\,dx = c^2/2$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">06.02</span> Integrability Conditions</h2>
+  <div class="prose"><p>Two large classes of functions are automatically integrable: continuous functions and monotone functions. The definitive criterion is the Lebesgue theorem (PS8 Ex.4): bounded functions are Riemann integrable if and only if their set of discontinuities has measure zero.</p></div>
+
+  <div class="tc" id="t62">
+    <button class="tch" onclick="T('t62')">
+      <span class="trn">Thm 6.8/6.9</span>
+      <span class="ttt">Continuous ⟹ Integrable; Monotone ⟹ Integrable</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t62b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t62','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t62','proof')">Proof of Thm 6.8</button>
+      </div>
+      <div class="tp active" data-c="t62" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 6.8 — Continuous ⟹ Integrable</div>
+          <p>If $f$ is continuous on $[a,b]$, then $f \in \mathcal{R}[a,b]$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Theorem 6.9 — Monotone ⟹ Integrable</div>
+          <p>If $f$ is monotone and bounded on $[a,b]$, then $f \in \mathcal{R}[a,b]$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Lebesgue Criterion (PS8 Ex.4)</div>
+          <p>A bounded function $f$ on $[a,b]$ is Riemann integrable if and only if its set of discontinuities has measure zero (i.e., can be covered by open intervals of arbitrarily small total length).</p>
+        </div>
+        <div class="box bchn" style="margin-top:7px"><div class="bl">What the Lebesgue Criterion Tells You</div>
+          <p>• Continuous functions (no discontinuities) are integrable. ✓</p>
+          <p>• Monotone functions (at most countably many discontinuities, all measure zero) are integrable. ✓</p>
+          <p>• The Dirichlet function $\mathbf{1}_\mathbb{Q}$: discontinuous everywhere, set of disc. has measure $b-a > 0$. Not integrable. ✗</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t62" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof of Thm 6.8 via Uniform Continuity</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>$[a,b]$ is compact, $f$ continuous $\Rightarrow$ $f$ uniformly continuous (Thm 4.19).</span></div>
+            <div class="ps"><span class="psn">2</span><span>Given $\varepsilon > 0$, $\exists \delta > 0$: $|x-y| < \delta \Rightarrow |f(x)-f(y)| < \varepsilon/(b-a)$.</span></div>
+            <div class="ps"><span class="psn">3</span><span>Choose any partition with mesh $< \delta$. On each subinterval: $M_i - m_i < \varepsilon/(b-a)$.</span></div>
+            <div class="ps"><span class="psn">4</span><span>$U(P,f) - L(P,f) = \sum(M_i - m_i)\Delta x_i < \frac{\varepsilon}{b-a}\sum \Delta x_i = \varepsilon$.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">06.03</span> Fundamental Theorem of Calculus</h2>
+  <div class="prose"><p>The FTC has two parts that work in opposite directions. Part 1 differentiates an integral (producing a continuous function). Part 2 evaluates an integral using an antiderivative. Together they make differentiation and integration inverse operations — the central fact of calculus, now proved rigorously.</p></div>
+
+  <div class="tc" id="t63">
+    <button class="tch" onclick="T('t63')">
+      <span class="trn">Thm 6.20/6.21</span>
+      <span class="ttt">Fundamental Theorem of Calculus (Both Parts)</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t63b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t63','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t63','hyp')">Hypotheses</button>
+        <button class="itab" onclick="ST(this,'t63','ex')">Proof Sketches</button>
+      </div>
+      <div class="tp active" data-c="t63" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 6.20 — FTC Part 1 (Differentiating an Integral)</div>
+          <p>Let $f \in \mathcal{R}[a,b]$. Define $F(x) = \int_a^x f(t)\,dt$ for $x \in [a,b]$. Then $F$ is continuous on $[a,b]$. If $f$ is continuous at a point $x_0 \in [a,b]$, then $F$ is differentiable at $x_0$ and $F'(x_0) = f(x_0)$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px"><div class="bl">Theorem 6.21 — FTC Part 2 (Evaluating via Antiderivative)</div>
+          <p>If $f \in \mathcal{R}[a,b]$ and there exists a differentiable function $F$ on $[a,b]$ with $F' = f$, then $$\int_a^b f(x)\,dx = F(b) - F(a).$$</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t63" data-t="hyp">
+        <div class="box bkey"><div class="bl">Different Hypotheses for Each Part</div>
+          <p><strong>Part 1:</strong> Requires $f \in \mathcal{R}$ (integrable) and continuity of $f$ at $x_0$ to get $F'(x_0) = f(x_0)$. If $f$ has jump discontinuities, $F$ is still continuous but may fail to be differentiable at those points.</p>
+          <p style="margin-top:6px"><strong>Part 2:</strong> Requires $f \in \mathcal{R}$ AND the existence of an antiderivative $F$ with $F' = f$ on all of $[a,b]$. These are separate conditions — not every integrable function has an antiderivative.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t63" data-t="ex">
+        <div class="box bdef"><div class="bl">Proof Sketch — FTC Part 1</div>
+          <p>For $|t - x_0| < \delta$: $F(t) - F(x_0) = \int_{x_0}^t f(s)\,ds$. So $\left|\frac{F(t)-F(x_0)}{t-x_0} - f(x_0)\right| = \left|\frac{1}{t-x_0}\int_{x_0}^t [f(s) - f(x_0)]\,ds\right| \leq \sup_{|s-x_0|<\delta} |f(s)-f(x_0)|$. Continuity of $f$ at $x_0$ makes this $< \varepsilon$.</p>
+        </div>
+        <div class="box bdef" style="margin-top:6px"><div class="bl">Proof Sketch — FTC Part 2</div>
+          <p>MVT on $F$: $F(x_i) - F(x_{i-1}) = F'(t_i)\Delta x_i = f(t_i)\Delta x_i$. Summing: $F(b) - F(a) = \sum f(t_i)\Delta x_i$. This is a Riemann sum for $\int_a^b f$. Taking finer partitions, $\int_a^b f = F(b) - F(a)$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="t64">
+    <button class="tch" onclick="T('t64')">
+      <span class="trn">Thm 6.22/6.19</span>
+      <span class="ttt">Integration by Parts; Change of Variables</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tarr">▸</span>
+    </button>
+    <div class="tcb" id="t64b">
+      <div class="itabs">
+        <button class="itab active" onclick="ST(this,'t64','stmt')">Statements</button>
+        <button class="itab" onclick="ST(this,'t64','proof')">Proofs (PS8 Ex.3)</button>
+      </div>
+      <div class="tp active" data-c="t64" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 6.22 — Integration by Parts</div>
+          <p>If $u, v$ are continuously differentiable on $[a,b]$: $$\int_a^b u'(x)v(x)\,dx = u(b)v(b) - u(a)v(a) - \int_a^b u(x)v'(x)\,dx.$$</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px"><div class="bl">Change of Variables (PS8 Ex.3)</div>
+          <p>If $\varphi: [a,b] \to \mathbb{R}$ is $C^1$ and $f$ is continuous on $\varphi([a,b])$: $$\int_a^b f(\varphi(x))\varphi'(x)\,dx = \int_{\varphi(a)}^{\varphi(b)} f(t)\,dt.$$</p>
+        </div>
+      </div>
+      <div class="tp" data-c="t64" data-t="proof">
+        <div class="box bkey"><div class="bl">Both follow from FTC Part 2</div>
+          <p><strong>IBP:</strong> $(uv)' = u'v + uv'$ by product rule. Integrate both sides over $[a,b]$ and apply FTC Part 2 to $(uv)'$: $u(b)v(b) - u(a)v(a) = \int u'v + \int uv'$. Rearrange.</p>
+          <p style="margin-top:6px"><strong>Substitution:</strong> Let $G(t) = \int_{\varphi(a)}^t f(s)\,ds$. Then $G' = f$ (FTC Part 1). The LHS integrand is $[G \circ \varphi]'(x)$ by chain rule. Apply FTC Part 2 to $G \circ \varphi$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sn">06.04</span> Critical Counterexamples for Ch. 6</h2>
+  <div class="box bctr"><div class="bl">Dirichlet Function: Bounded but NOT Riemann Integrable</div>
+    <p>$f(x) = 1$ for $x \in \mathbb{Q}$, $f(x) = 0$ for $x \in \mathbb{R}\setminus\mathbb{Q}$. For any partition: $U(P,f) = b-a$ and $L(P,f) = 0$. Upper and lower integrals never agree. Discontinuous everywhere — Lebesgue criterion says not integrable.</p>
+  </div>
+  <div class="box bctr" style="margin-top:6px"><div class="bl">FTC Does NOT Apply Without Antiderivative</div>
+    <p>A function can be Riemann integrable without having an antiderivative (e.g., functions with jump discontinuities). FTC Part 2 requires both integrability AND the existence of $F$ with $F' = f$.</p>
+  </div>
+  <div class="box bctr" style="margin-top:6px"><div class="bl">Integration by Parts Requires Differentiability</div>
+    <p>IBP requires $u, v$ to be $C^1$ (continuously differentiable). It fails if either has a discontinuous derivative — in that case $u'v$ may not even be integrable.</p>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ STRATEGY TRAINER ══════════ -->
+<div class="page" id="page-quiz">
+<div class="hero" style="border-left:4px solid var(--quiz)">
+  <div class="badge" style="background:var(--quizbg);color:var(--quiz)">Training Mode</div>
+  <h1>Proof Strategy Trainer</h1>
+  <p class="hsub">Identify the theorem before attempting any proof steps. Chapters 4, 5, and 6.</p>
+</div>
+<div class="sec">
+  <h2><span class="sn">00.01</span> Instructions</h2>
+  <div class="prose"><p>For each problem, select the theorem that should be invoked first. The goal is pattern recognition under time pressure — the same skill the exam tests. Commit before revealing the explanation.</p></div>
+  <div class="qscore" id="qscore">Score: 0 / 0 answered — 12 remaining</div>
+  <div class="qpbar"><div class="qpfill" id="qpfill" style="width:0%"></div></div>
+</div>
+<div class="sec" id="qarea">
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 01 — Chapter 4</div>
+    <div class="qtext">Show that $g(x) = 0$ for $x \in \mathbb{Q}$ and $g(x) = x$ for $x \in \mathbb{R}\setminus\mathbb{Q}$ is continuous only at $x = 0$. (PS6 Ex.8.2)</div>
+  </div>
+  <div class="qchoices" id="qc1">
+    <button class="cbtn" onclick="ans(1,this,'W')"><span class="cl">A</span> Apply the Extreme Value Theorem on a compact interval.</button>
+    <button class="cbtn" onclick="ans(1,this,'C')"><span class="cl">B</span> Use the sequential criterion (Thm 4.6): at $x \neq 0$, exhibit a sequence $q_n \in \mathbb{Q}$ with $q_n \to x$ but $g(q_n) = 0 \not\to x$.</button>
+    <button class="cbtn" onclick="ans(1,this,'W')"><span class="cl">C</span> Use the topological criterion: show $g^{-1}((a,b))$ is not open.</button>
+    <button class="cbtn" onclick="ans(1,this,'W')"><span class="cl">D</span> Apply the IVT to $g$.</button>
+  </div>
+  <div class="qfb fbok" id="qf1"><strong>Correct — Sequential Criterion (Thm 4.6).</strong> At $x_0 \neq 0$: density of $\mathbb{Q}$ gives $q_n \in \mathbb{Q}$, $q_n \to x_0$, but $g(q_n) = 0 \neq x_0 = g(x_0)$. At $x_0 = 0$: for any $x_n \to 0$, $|g(x_n)| \leq |x_n| \to 0 = g(0)$. Sequential criterion confirms continuity only at 0.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 02 — Chapter 4</div>
+    <div class="qtext">Show that $f(x) = x^2$ on $\mathbb{R}_{\geq 0}$ is continuous but NOT uniformly continuous. (PS7 Ex.1)</div>
+  </div>
+  <div class="qchoices" id="qc2">
+    <button class="cbtn" onclick="ans(2,this,'W')"><span class="cl">A</span> Apply EVT: since $f$ is unbounded, it cannot be uniformly continuous.</button>
+    <button class="cbtn" onclick="ans(2,this,'C')"><span class="cl">B</span> Negate the uniform continuity definition: find $\varepsilon > 0$ such that for every $\delta > 0$, there exist $x, y$ with $|x-y| < \delta$ but $|f(x)-f(y)| \geq \varepsilon$. Take $x = n$, $y = n + \delta/2$ for large $n$.</button>
+    <button class="cbtn" onclick="ans(2,this,'W')"><span class="cl">C</span> Since the domain is not compact, Thm 4.19 doesn't guarantee uniform continuity — so it must fail.</button>
+    <button class="cbtn" onclick="ans(2,this,'W')"><span class="cl">D</span> Use the sequential criterion to show $f$ is not continuous at infinity.</button>
+  </div>
+  <div class="qfb fbok" id="qf2"><strong>Correct — Negate the definition directly.</strong> (Answer C correctly identifies why the theorem doesn't apply, but is not a proof that uniform continuity fails.) Choose $\varepsilon = 1$. For any $\delta > 0$, let $x = 1/\delta$, $y = 1/\delta + \delta/2$. Then $|x-y| = \delta/2 < \delta$ but $|x^2-y^2| = |x+y| \cdot \delta/2 > \frac{2}{\delta} \cdot \frac{\delta}{2} = 1 = \varepsilon$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 03 — Chapter 5</div>
+    <div class="qtext">Suppose $|f(x) - f(y)| \leq (x-y)^2$ for all $x, y \in \mathbb{R}$. Show $f$ is constant. (PS7 Ex.4)</div>
+  </div>
+  <div class="qchoices" id="qc3">
+    <button class="cbtn" onclick="ans(3,this,'C')"><span class="cl">A</span> Divide by $|x-y|$ and take $y \to x$: $|f'(x)| \leq 0$, so $f'(x) = 0$ for all $x$. Apply MVT: $f(b) - f(a) = f'(c)(b-a) = 0$.</button>
+    <button class="cbtn" onclick="ans(3,this,'W')"><span class="cl">B</span> Use the Extreme Value Theorem on a closed interval.</button>
+    <button class="cbtn" onclick="ans(3,this,'W')"><span class="cl">C</span> Show $f$ is Lipschitz with constant 0 by the given bound.</button>
+    <button class="cbtn" onclick="ans(3,this,'W')"><span class="cl">D</span> Use L'Hôpital's rule on $f(x)/x$.</button>
+  </div>
+  <div class="qfb fbok" id="qf3"><strong>Correct — Derive $f' = 0$ then use MVT.</strong> $\left|\frac{f(x)-f(y)}{x-y}\right| \leq |x-y| \to 0$ as $y \to x$. So $f'(x) = 0$ for all $x$. MVT: $f(b) - f(a) = f'(c)(b-a) = 0 \cdot (b-a) = 0$. Since $a, b$ were arbitrary, $f$ is constant.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 04 — Chapter 5</div>
+    <div class="qtext">Show that if $f$ is differentiable on $[0,1]$ and $f'(x) \geq 0$ for all $x$, then $f$ is monotonically increasing. (PS7 Ex.7)</div>
+  </div>
+  <div class="qchoices" id="qc4">
+    <button class="cbtn" onclick="ans(4,this,'C')"><span class="cl">A</span> For $a < b$, apply MVT: $f(b) - f(a) = f'(c)(b-a) \geq 0$ since $f'(c) \geq 0$ and $b-a > 0$.</button>
+    <button class="cbtn" onclick="ans(4,this,'W')"><span class="cl">B</span> Use IVT: since $f'$ is non-negative, $f$ cannot decrease.</button>
+    <button class="cbtn" onclick="ans(4,this,'W')"><span class="cl">C</span> Since $f'$ is integrable, $f(b) - f(a) = \int_a^b f'(x)\,dx \geq 0$ by FTC.</button>
+    <button class="cbtn" onclick="ans(4,this,'W')"><span class="cl">D</span> Apply Rolle's theorem with $f(a) = f(b)$.</button>
+  </div>
+  <div class="qfb fbok" id="qf4"><strong>Correct — MVT directly.</strong> (Answer C also works and is valid if FTC has been established.) For any $a < b$ in $[0,1]$: by MVT, $\exists c \in (a,b)$ with $f(b) - f(a) = f'(c)(b-a)$. Since $f'(c) \geq 0$ and $b-a > 0$, we get $f(b) \geq f(a)$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 05 — Chapter 6</div>
+    <div class="qtext">Show that $\int_0^c x\,dx = c^2/2$ using Darboux sums. (PS8 Ex.1)</div>
+  </div>
+  <div class="qchoices" id="qc5">
+    <button class="cbtn" onclick="ans(5,this,'W')"><span class="cl">A</span> Apply FTC: since $F(x) = x^2/2$ satisfies $F' = x$, we get $\int_0^c x\,dx = F(c) - F(0) = c^2/2$.</button>
+    <button class="cbtn" onclick="ans(5,this,'C')"><span class="cl">B</span> Take uniform partition $x_i = ic/n$, compute $U(P_n,f)$ and $L(P_n,f)$ explicitly using $\sum_{i=1}^n i = n(n+1)/2$, show $U - L = c^2/n \to 0$ and both limits equal $c^2/2$.</button>
+    <button class="cbtn" onclick="ans(5,this,'W')"><span class="cl">C</span> Since $f(x) = x$ is continuous, it is integrable by Thm 6.8; then evaluate using the MVT.</button>
+    <button class="cbtn" onclick="ans(5,this,'W')"><span class="cl">D</span> Apply the Riemann criterion: find a partition where $U - L < \varepsilon$.</button>
+  </div>
+  <div class="qfb fbok" id="qf5"><strong>Correct — Direct Darboux sum computation.</strong> (Answer A is explicitly prohibited by the problem.) The answer D is also valid but incomplete without computing the actual value. The direct approach with $U(P_n) = c^2(n+1)/(2n)$ and $L(P_n) = c^2(n-1)/(2n)$, both $\to c^2/2$, is the required argument.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 06 — Chapter 6</div>
+    <div class="qtext">Prove integration by parts: $\int_a^b u'v\,dx = u(b)v(b) - u(a)v(a) - \int_a^b uv'\,dx$. (PS8 Ex.3)</div>
+  </div>
+  <div class="qchoices" id="qc6">
+    <button class="cbtn" onclick="ans(6,this,'C')"><span class="cl">A</span> Use the product rule $(uv)' = u'v + uv'$, then integrate both sides and apply FTC Part 2 to $\int_a^b (uv)'\,dx = u(b)v(b) - u(a)v(a)$.</button>
+    <button class="cbtn" onclick="ans(6,this,'W')"><span class="cl">B</span> Apply the chain rule to $u \circ v$.</button>
+    <button class="cbtn" onclick="ans(6,this,'W')"><span class="cl">C</span> Use Darboux sums on both integrals and show they agree.</button>
+    <button class="cbtn" onclick="ans(6,this,'W')"><span class="cl">D</span> Apply MVT to $u$ and $v$ separately.</button>
+  </div>
+  <div class="qfb fbok" id="qf6"><strong>Correct — Product rule + FTC Part 2.</strong> Since $u, v$ are $C^1$: $(uv)' = u'v + uv'$ (product rule). Integrate: $\int_a^b (uv)'\,dx = \int_a^b u'v\,dx + \int_a^b uv'\,dx$. FTC Part 2: $\int_a^b (uv)'\,dx = u(b)v(b) - u(a)v(a)$. Rearrange.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 07 — Chapter 4</div>
+    <div class="qtext">Show that if $f: [a,b] \to \mathbb{R}$ is continuous and $f([a,b]) \subseteq [a,b]$, then $f$ has a fixed point. (Rudin Ch4 Ex.14)</div>
+  </div>
+  <div class="qchoices" id="qc7">
+    <button class="cbtn" onclick="ans(7,this,'C')"><span class="cl">A</span> Apply IVT to $g(x) = f(x) - x$: $g(a) = f(a) - a \geq 0$ and $g(b) = f(b) - b \leq 0$. By IVT, $\exists c$: $g(c) = 0$, i.e., $f(c) = c$.</button>
+    <button class="cbtn" onclick="ans(7,this,'W')"><span class="cl">B</span> Since $[a,b]$ is compact and $f$ is continuous, $f$ attains its minimum — which must be a fixed point.</button>
+    <button class="cbtn" onclick="ans(7,this,'W')"><span class="cl">C</span> Apply MVT: $f(b) - f(a) = f'(c)(b-a)$ for some $c$, and $f(c) = c$ follows.</button>
+    <button class="cbtn" onclick="ans(7,this,'W')"><span class="cl">D</span> Use uniform continuity of $f$ on $[a,b]$.</button>
+  </div>
+  <div class="qfb fbok" id="qf7"><strong>Correct — IVT applied to the auxiliary function $g(x) = f(x) - x$.</strong> Since $f([a,b]) \subseteq [a,b]$: $f(a) \geq a$ so $g(a) \geq 0$, and $f(b) \leq b$ so $g(b) \leq 0$. $g$ is continuous. By IVT, $\exists c \in [a,b]$: $g(c) = 0$. The auxiliary function trick is the key move.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 08 — Chapter 5</div>
+    <div class="qtext">If $f$ and $g$ are differentiable on $(a,b)$, $g'(x) \neq 0$, $f(x) \to 0$ and $g(x) \to 0$ as $x \to a$, and $f'(x)/g'(x) \to L$, show $f(x)/g(x) \to L$.</div>
+  </div>
+  <div class="qchoices" id="qc8">
+    <button class="cbtn" onclick="ans(8,this,'C')"><span class="cl">A</span> Apply the Cauchy (Generalized) MVT: $\frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f'(c)}{g'(c)}$ for some $c$ between $a$ and $x$; as $x \to a$, $c \to a$.</button>
+    <button class="cbtn" onclick="ans(8,this,'W')"><span class="cl">B</span> Apply the standard MVT to $f$ and $g$ separately.</button>
+    <button class="cbtn" onclick="ans(8,this,'W')"><span class="cl">C</span> Use Taylor's theorem with $n=1$ for both $f$ and $g$.</button>
+    <button class="cbtn" onclick="ans(8,this,'W')"><span class="cl">D</span> Apply the sequential criterion: for any $x_n \to a$, show $f(x_n)/g(x_n) \to L$.</button>
+  </div>
+  <div class="qfb fbok" id="qf8"><strong>Correct — Cauchy MVT (Generalized MVT, Thm 5.11).</strong> This is precisely how Rudin proves L'Hôpital. Cauchy MVT gives $\frac{f(x)}{g(x)} = \frac{f(x) - 0}{g(x) - 0} = \frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f'(c_x)}{g'(c_x)}$ where $c_x \to a$ as $x \to a$. Hence $\frac{f(x)}{g(x)} \to L$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 09 — Chapter 4</div>
+    <div class="qtext">Show that the set of discontinuities of a monotone increasing function $f: (a,b) \to \mathbb{R}$ is at most countable. (PS7 Ex.2)</div>
+  </div>
+  <div class="qchoices" id="qc9">
+    <button class="cbtn" onclick="ans(9,this,'C')"><span class="cl">A</span> At each discontinuity $x$, there is a jump: $f(x-) < f(x+)$. Use density of $\mathbb{Q}$ to assign a distinct rational $r(x) \in (f(x-), f(x+))$ to each discontinuity. This gives an injection into $\mathbb{Q}$, which is countable.</button>
+    <button class="cbtn" onclick="ans(9,this,'W')"><span class="cl">B</span> Monotone functions are continuous except on a set of measure zero, which is countable.</button>
+    <button class="cbtn" onclick="ans(9,this,'W')"><span class="cl">C</span> Apply the Lebesgue criterion: discontinuities of $f$ must have measure zero, hence are countable.</button>
+    <button class="cbtn" onclick="ans(9,this,'W')"><span class="cl">D</span> By Thm 4.8, preimages of open sets are open; count the open gaps.</button>
+  </div>
+  <div class="qfb fbok" id="qf9"><strong>Correct — Inject discontinuities into ℚ via density (Thm 1.20b).</strong> Monotone $\Rightarrow$ one-sided limits exist everywhere (Thm 4.29). At each discontinuity: $f(x-) < f(x+)$. Density of $\mathbb{Q}$ gives $r(x) \in \mathbb{Q} \cap (f(x-), f(x+))$. The map $x \mapsto r(x)$ is injective (distinct discontinuities give disjoint intervals). So the set of discontinuities $\hookrightarrow \mathbb{Q}$, hence countable.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 10 — Chapter 6</div>
+    <div class="qtext">Prove that if $f \in \mathcal{R}[a,b]$ and $F(x) = \int_a^x f(t)\,dt$, then $F$ is continuous on $[a,b]$.</div>
+  </div>
+  <div class="qchoices" id="qc10">
+    <button class="cbtn" onclick="ans(10,this,'C')"><span class="cl">A</span> $f$ integrable $\Rightarrow$ $f$ bounded by some $M$. Then $|F(x) - F(y)| = |\int_x^y f| \leq M|x-y|$. So $F$ is Lipschitz, hence uniformly continuous.</button>
+    <button class="cbtn" onclick="ans(10,this,'W')"><span class="cl">B</span> Apply FTC Part 1: $F$ is differentiable, hence continuous.</button>
+    <button class="cbtn" onclick="ans(10,this,'W')"><span class="cl">C</span> Since $f$ is integrable, it is continuous, and $F$ is a composition of continuous functions.</button>
+    <button class="cbtn" onclick="ans(10,this,'W')"><span class="cl">D</span> Use the Riemann criterion on $F$.</button>
+  </div>
+  <div class="qfb fbok" id="qf10"><strong>Correct — Boundedness of $f$ gives Lipschitz continuity of $F$.</strong> (Answer B is wrong: FTC Part 1 requires continuity of $f$ at $x_0$, and integrable $\not\Rightarrow$ continuous everywhere.) Since $f \in \mathcal{R}$, $f$ is bounded: $|f| \leq M$. For $x < y$: $|F(y) - F(x)| = |\int_x^y f(t)\,dt| \leq M(y-x)$. So $|F(x)-F(y)| \leq M|x-y|$: $F$ is $M$-Lipschitz, hence continuous.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 11 — Chapter 5</div>
+    <div class="qtext">Let $f$ be twice differentiable at $a$ with $f'(a) = 0$ and $f''(a) > 0$. Show $f$ has a local minimum at $a$.</div>
+  </div>
+  <div class="qchoices" id="qc11">
+    <button class="cbtn" onclick="ans(11,this,'C')"><span class="cl">A</span> Apply Taylor's theorem with $n=2$: $f(a+h) = f(a) + f'(a)h + \frac{f''(a)}{2}h^2 + o(h^2) = f(a) + \frac{f''(a)}{2}h^2 + o(h^2) > f(a)$ for small $|h|$.</button>
+    <button class="cbtn" onclick="ans(11,this,'W')"><span class="cl">B</span> Since $f'(a) = 0$, apply Rolle's theorem near $a$.</button>
+    <button class="cbtn" onclick="ans(11,this,'W')"><span class="cl">C</span> Use the MVT: $f'(c) = (f(a+h)-f(a))/h > 0$ for some $c$.</button>
+    <button class="cbtn" onclick="ans(11,this,'W')"><span class="cl">D</span> Apply the EVT on a compact neighborhood of $a$.</button>
+  </div>
+  <div class="qfb fbok" id="qf11"><strong>Correct — Taylor's Theorem with $n = 2$ (Lagrange remainder).</strong> $f(a+h) - f(a) = f'(a)h + \frac{f''(c_h)}{2}h^2 = \frac{f''(c_h)}{2}h^2$ for some $c_h$ between $a$ and $a+h$. Since $f''(a) > 0$ and $f''$ is continuous, $f''(c_h) > 0$ for small $|h|$. Thus $f(a+h) - f(a) > 0$ for $h \neq 0$ small: local minimum.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 12 — Chapter 6</div>
+    <div class="qtext">Let $f:[a,b] \to \mathbb{R}$ be continuous with $\int_a^b f(x)\varphi(x)\,dx = 0$ for all continuous $\varphi$. Show $f \equiv 0$. (PS8 Ex.8)</div>
+  </div>
+  <div class="qchoices" id="qc12">
+    <button class="cbtn" onclick="ans(12,this,'C')"><span class="cl">A</span> Suppose $f(x_0) \neq 0$ for some $x_0$; WLOG $f(x_0) > 0$. By continuity, $f > 0$ on some interval $(x_0-\delta, x_0+\delta)$. Choose $\varphi$ supported in this interval with $\varphi \geq 0$ and $\varphi(x_0) > 0$. Then $\int f\varphi > 0$: contradiction.</span></button>
+    <button class="cbtn" onclick="ans(12,this,'W')"><span class="cl">B</span> Set $\varphi = f$ and use $\int f^2 = 0$ to conclude $f = 0$.</button>
+    <button class="cbtn" onclick="ans(12,this,'W')"><span class="cl">C</span> Apply FTC: $F(x) = \int_a^x f\,dt$ is differentiable with $F' = f$; the hypothesis forces $F \equiv 0$.</button>
+    <button class="cbtn" onclick="ans(12,this,'W')"><span class="cl">D</span> Use MVT: $\int_a^b f\varphi = f(c)\int_a^b\varphi$ for some $c$; take $\int\varphi \neq 0$.</button>
+  </div>
+  <div class="qfb fbok" id="qf12"><strong>Correct — Contradiction via a localized test function (fundamental lemma of calculus of variations).</strong> Note: Answer B also works! If $\varphi = f$ is allowed (and $f$ is continuous, hence integrable), then $\int f^2 = 0$ and $f^2 \geq 0$ continuous implies $f^2 \equiv 0$, so $f \equiv 0$. Both A and B are valid — B is slicker. The general version (for $L^2$) uses A's approach with bump functions.</div>
+</div>
+
+</div>
+</div>
+
+<!-- ══════════ PRACTICE ══════════ -->
+<div class="page" id="page-prac">
+<div class="hero" style="border-left:4px solid var(--prac)">
+  <div class="badge" style="background:var(--pracbg);color:var(--prac)">Practice Mode</div>
+  <h1>Practice Problems</h1>
+  <p class="hsub">Complete proofs with progressive hints. Write from scratch before clicking.</p>
+</div>
+<div class="sec">
+  <h2><span class="sn">00.02</span> How to Use</h2>
+  <div class="prose"><p>Attempt each problem on paper before clicking any hints. Hint 1 names the theorem. Hint 2 gives the structure. Hint 3 gives the key computational step. After hints, write the clean proof yourself.</p></div>
+</div>
+<div class="sec" id="parea">
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 01</div>
+    <div class="qtext" style="font-size:.95rem">Show that if $f:[a,b]\to\mathbb{R}$ is continuous and $f(a) < 0 < f(b)$, then $\exists c \in (a,b)$: $f(c) = 0$.</div>
+    <div class="prsrc">IVT application / Rudin Thm 4.23</div>
+  </div>
+  <div class="prbody"><div class="hints">
+    <button class="hbtn" onclick="H('p1h1')">▸ Hint 1 — Which theorem?</button>
+    <div class="hc" id="p1h1"><div class="hl">HINT 1/3</div>IVT (Thm 4.23). Since $f(a) < 0 < f(b)$, the value $c = 0$ is between $f(a)$ and $f(b)$. IVT gives the intermediate value.</div>
+    <button class="hbtn" onclick="H('p1h2')">▸ Hint 2 — Proof structure</button>
+    <div class="hc" id="p1h2"><div class="hl">HINT 2/3</div>State IVT precisely: $f$ continuous on $[a,b]$, $f(a) < 0 < f(b)$, so $\exists x \in (a,b)$ with $f(x) = 0$. The proof of IVT itself: $[a,b]$ is connected (Thm 2.47), $f([a,b])$ is connected (Thm 4.22), connected subsets of $\mathbb{R}$ are intervals containing all intermediate values.</div>
+    <button class="hbtn" onclick="H('p1h3')">▸ Hint 3 — Bisection proof (alternative)</button>
+    <div class="hc" id="p1h3"><div class="hl">HINT 3/3</div>Alternative direct proof via nested intervals: let $I_0 = [a,b]$. At each step, let $m$ be the midpoint. If $f(m) = 0$: done. If $f(m) > 0$: recurse on $[a_n, m]$. If $f(m) < 0$: recurse on $[m, b_n]$. Get nested intervals with $a_n, b_n \to c$. By continuity, $f(c) = \lim f(a_n) \leq 0$ and $f(c) = \lim f(b_n) \geq 0$, so $f(c) = 0$.</div>
+    <button class="hbtn" onclick="H('p1sol')" style="border-color:var(--defbd);color:var(--ch6)">▸ Full Solution</button>
+    <div class="sol" id="p1sol">
+      <p><strong>Proof.</strong> Since $f(a) < 0 < f(b)$, the value $0$ lies strictly between $f(a)$ and $f(b)$. We apply the Intermediate Value Theorem (Rudin Thm 4.23).</p>
+      <p><em>Proof of IVT:</em> The interval $[a,b]$ is connected (Thm 2.47 — it has the betweenness property). Since $f$ is continuous, $f([a,b])$ is connected (Thm 4.22). Connected subsets of $\mathbb{R}$ are intervals (Thm 2.47), so $f([a,b])$ is an interval containing both $f(a)$ and $f(b)$. Since $f(a) < 0 < f(b)$, we have $0 \in f([a,b])$, i.e., $\exists c \in [a,b]$: $f(c) = 0$. Since $f(a) \neq 0 \neq f(b)$, in fact $c \in (a,b)$. $\square$</p>
+    </div>
+  </div></div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 02</div>
+    <div class="qtext" style="font-size:.95rem">Show that $g(x) = \sqrt{x}$ on $\mathbb{R}_{\geq 0}$ is uniformly continuous.</div>
+    <div class="prsrc">PS7 Ex.1</div>
+  </div>
+  <div class="prbody"><div class="hints">
+    <button class="hbtn" onclick="H('p2h1')">▸ Hint 1 — Which theorem?</button>
+    <div class="hc" id="p2h1"><div class="hl">HINT 1/3</div>Direct $\varepsilon$-$\delta$ argument using an algebraic identity. (Thm 4.19 doesn't directly apply since $\mathbb{R}_{\geq 0}$ is not compact — use the identity instead.)</div>
+    <button class="hbtn" onclick="H('p2h2')">▸ Hint 2 — Proof structure</button>
+    <div class="hc" id="p2h2"><div class="hl">HINT 2/3</div>Use the identity: $|\sqrt{x} - \sqrt{y}| = \frac{|x-y|}{\sqrt{x}+\sqrt{y}}$. Near 0 this ratio blows up (no Lipschitz constant), but it's bounded by $\sqrt{|x-y|}$.</div>
+    <button class="hbtn" onclick="H('p2h3')">▸ Hint 3 — Key bound</button>
+    <div class="hc" id="p2h3"><div class="hl">HINT 3/3</div>$|\sqrt{x}-\sqrt{y}|^2 \leq |\sqrt{x}-\sqrt{y}|(\sqrt{x}+\sqrt{y}) = |x-y|$. So $|\sqrt{x}-\sqrt{y}| \leq \sqrt{|x-y|}$. Given $\varepsilon > 0$, choose $\delta = \varepsilon^2$.</div>
+    <button class="hbtn" onclick="H('p2sol')" style="border-color:var(--defbd);color:var(--ch6)">▸ Full Solution</button>
+    <div class="sol" id="p2sol">
+      <p><strong>Proof.</strong> Given $\varepsilon > 0$, set $\delta = \varepsilon^2$. For any $x, y \geq 0$ with $|x-y| < \delta$:</p>
+      <p>$|\sqrt{x}-\sqrt{y}|^2 = (\sqrt{x}-\sqrt{y})^2 \leq (\sqrt{x}-\sqrt{y})(\sqrt{x}+\sqrt{y}) = |x - y| < \delta = \varepsilon^2.$</p>
+      <p>Taking square roots: $|\sqrt{x} - \sqrt{y}| < \varepsilon$. Since $\delta$ depends only on $\varepsilon$ and not on $x$ or $y$, $g$ is uniformly continuous. $\square$</p>
+    </div>
+  </div></div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 03</div>
+    <div class="qtext" style="font-size:.95rem">Let $f$ be differentiable on $\mathbb{R}$ with $|f'(x)| \leq M$ for all $x$. Show that $|f(x) - f(y)| \leq M|x-y|$ for all $x, y$ (i.e., $f$ is $M$-Lipschitz).</div>
+    <div class="prsrc">MVT application / Rudin Thm 5.10</div>
+  </div>
+  <div class="prbody"><div class="hints">
+    <button class="hbtn" onclick="H('p3h1')">▸ Hint 1 — Which theorem?</button>
+    <div class="hc" id="p3h1"><div class="hl">HINT 1/3</div>Mean Value Theorem (Thm 5.10). The MVT converts a bound on $f'$ into a bound on $f(x) - f(y)$.</div>
+    <button class="hbtn" onclick="H('p3h2')">▸ Hint 2 — Proof structure</button>
+    <div class="hc" id="p3h2"><div class="hl">HINT 2/3</div>For any $x \neq y$: apply MVT on $[x,y]$ (or $[y,x]$). Get $c$ between $x$ and $y$ with $f(x) - f(y) = f'(c)(x-y)$. Take absolute values.</div>
+    <button class="hbtn" onclick="H('p3h3')">▸ Hint 3 — One line</button>
+    <div class="hc" id="p3h3"><div class="hl">HINT 3/3</div>$|f(x)-f(y)| = |f'(c)||x-y| \leq M|x-y|$. Done.</div>
+    <button class="hbtn" onclick="H('p3sol')" style="border-color:var(--defbd);color:var(--ch6)">▸ Full Solution</button>
+    <div class="sol" id="p3sol">
+      <p><strong>Proof.</strong> If $x = y$: both sides are 0. If $x \neq y$: WLOG $x < y$. $f$ is continuous on $[x,y]$ and differentiable on $(x,y)$. By the Mean Value Theorem (Thm 5.10), $\exists c \in (x,y)$:</p>
+      <p>$f(y) - f(x) = f'(c)(y-x).$</p>
+      <p>Taking absolute values: $|f(x)-f(y)| = |f'(c)| \cdot |x-y| \leq M|x-y|.$ $\square$</p>
+    </div>
+  </div></div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 04</div>
+    <div class="qtext" style="font-size:.95rem">Show that $f(x) = x$ is Riemann integrable on $[0,1]$ using the Riemann criterion, and find $\int_0^1 x\,dx$.</div>
+    <div class="prsrc">Rudin Thm 6.6 / Thm 6.8</div>
+  </div>
+  <div class="prbody"><div class="hints">
+    <button class="hbtn" onclick="H('p4h1')">▸ Hint 1 — Which theorem?</button>
+    <div class="hc" id="p4h1"><div class="hl">HINT 1/3</div>Two approaches: (1) Directly via Riemann criterion (Thm 6.6): show $U(P,f) - L(P,f) < \varepsilon$. (2) Since $f$ is continuous, Thm 6.8 gives integrability immediately; then compute via Darboux sums.</div>
+    <button class="hbtn" onclick="H('p4h2')">▸ Hint 2 — Riemann criterion approach</button>
+    <div class="hc" id="p4h2"><div class="hl">HINT 2/3</div>Use uniform partition $P_n$: $x_i = i/n$. On $[x_{i-1},x_i]$: $M_i = i/n$, $m_i = (i-1)/n$. So $U(P_n) = \sum \frac{i}{n} \cdot \frac{1}{n} = \frac{1}{n^2}\cdot\frac{n(n+1)}{2}$ and $L(P_n) = \frac{n-1}{2n}$.</div>
+    <button class="hbtn" onclick="H('p4h3')">▸ Hint 3 — Completing the calculation</button>
+    <div class="hc" id="p4h3"><div class="hl">HINT 3/3</div>$U(P_n) - L(P_n) = \frac{(n+1)}{2n} - \frac{(n-1)}{2n} = \frac{1}{n} \to 0$. Both $U(P_n) \to 1/2$ and $L(P_n) \to 1/2$. By Riemann criterion, $f \in \mathcal{R}$ and $\int_0^1 x\,dx = 1/2$.</div>
+    <button class="hbtn" onclick="H('p4sol')" style="border-color:var(--defbd);color:var(--ch6)">▸ Full Solution</button>
+    <div class="sol" id="p4sol">
+      <p><strong>Proof.</strong> Let $P_n = \{0, 1/n, 2/n, \ldots, 1\}$. For $f(x) = x$ on $[x_{i-1}, x_i] = [(i-1)/n, i/n]$: $M_i = i/n$ and $m_i = (i-1)/n$.</p>
+      <p>$U(P_n, f) = \sum_{i=1}^n \frac{i}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \cdot \frac{n(n+1)}{2} = \frac{n+1}{2n}.$</p>
+      <p>$L(P_n, f) = \sum_{i=1}^n \frac{i-1}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \cdot \frac{n(n-1)}{2} = \frac{n-1}{2n}.$</p>
+      <p>$U(P_n) - L(P_n) = \frac{1}{n} \to 0.$ By the Riemann criterion (Thm 6.6), $f \in \mathcal{R}[0,1]$.</p>
+      <p>Since both $U(P_n)$ and $L(P_n)$ converge to $1/2$, we have $\int_0^1 x\,dx = 1/2$. $\square$</p>
+    </div>
+  </div></div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 05</div>
+    <div class="qtext" style="font-size:.95rem">Let $f:[a,b]\to\mathbb{R}$ be continuous with $\int_a^b f(x)\varphi(x)\,dx = 0$ for all continuous $\varphi:[a,b]\to\mathbb{R}$. Show $f \equiv 0$. (PS8 Ex.8)</div>
+    <div class="prsrc">Fundamental Lemma of Calculus of Variations</div>
+  </div>
+  <div class="prbody"><div class="hints">
+    <button class="hbtn" onclick="H('p5h1')">▸ Hint 1 — Which theorem?</button>
+    <div class="hc" id="p5h1"><div class="hl">HINT 1/3</div>No named theorem — proof by contradiction using a smartly chosen test function $\varphi$. Also: the slick proof is to set $\varphi = f$.</div>
+    <button class="hbtn" onclick="H('p5h2')">▸ Hint 2 — The slick proof</button>
+    <div class="hc" id="p5h2"><div class="hl">HINT 2/3</div>Since $f$ is continuous, $\varphi = f$ is a valid test function. So $\int_a^b f(x)^2\,dx = 0$. Since $f^2 \geq 0$ is continuous and its integral is 0...</div>
+    <button class="hbtn" onclick="H('p5h3')">▸ Hint 3 — Finishing the argument</button>
+    <div class="hc" id="p5h3"><div class="hl">HINT 3/3</div>If $f(x_0) \neq 0$ for some $x_0$, then $f(x_0)^2 > 0$. By continuity, $f^2 > \delta > 0$ on some interval $(x_0-\eta, x_0+\eta)$. But then $\int f^2 \geq \delta \cdot 2\eta > 0$, contradiction. Hence $f \equiv 0$.</div>
+    <button class="hbtn" onclick="H('p5sol')" style="border-color:var(--defbd);color:var(--ch6)">▸ Full Solution</button>
+    <div class="sol" id="p5sol">
+      <p><strong>Proof.</strong> Since $f$ is continuous on $[a,b]$, it is integrable. Take $\varphi = f$ (this is allowed since $f$ is continuous). Then $0 = \int_a^b f(x) \cdot f(x)\,dx = \int_a^b [f(x)]^2\,dx$.</p>
+      <p>Since $[f(x)]^2 \geq 0$ for all $x$ and $f^2$ is continuous with $\int_a^b f^2 = 0$: suppose $f(x_0)^2 > 0$ for some $x_0 \in [a,b]$. By continuity of $f^2$, $\exists \eta > 0$ and $\delta > 0$ such that $f(x)^2 \geq \delta$ for all $x \in (x_0-\eta, x_0+\eta) \cap [a,b]$. Then $\int_a^b f^2 \geq \delta \cdot 2\eta > 0$, contradiction.</p>
+      <p>Hence $f(x)^2 = 0$ for all $x \in [a,b]$, so $f(x) = 0$ for all $x$. $\square$</p>
+    </div>
+  </div></div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 06</div>
+    <div class="qtext" style="font-size:.95rem">Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$ with $f(a) = f(b) = 0$ and $f(a) \cdot f(\text{some interior point}) < 0$... Actually: prove Rolle's theorem assuming only the EVT and the fact that local extrema of differentiable functions have zero derivative.</div>
+    <div class="prsrc">Rudin Thm 5.9 — Rolle's Theorem</div>
+  </div>
+  <div class="prbody"><div class="hints">
+    <button class="hbtn" onclick="H('p6h1')">▸ Hint 1 — Which theorem?</button>
+    <div class="hc" id="p6h1"><div class="hl">HINT 1/3</div>EVT (Thm 4.16) to find where $f$ attains its max or min, then Thm 5.8 (local extreme value → zero derivative). Two cases: either $f$ is identically zero, or it attains a non-zero extremum in the interior.</div>
+    <button class="hbtn" onclick="H('p6h2')">▸ Hint 2 — Proof structure</button>
+    <div class="hc" id="p6h2"><div class="hl">HINT 2/3</div>$f$ continuous on compact $[a,b]$ $\Rightarrow$ $f$ attains its max $M$ and min $m$ (EVT). Case 1: $M = m = 0$ → $f \equiv 0$, any interior $c$ works. Case 2: either $M > 0$ or $m < 0$ → the extremum is attained at an interior point $c$ (not at $a$ or $b$ since $f(a) = f(b) = 0$).</div>
+    <button class="hbtn" onclick="H('p6h3')">▸ Hint 3 — Interior extremum</button>
+    <div class="hc" id="p6h3"><div class="hl">HINT 3/3</div>At an interior maximum $c$: for $t > c$, $(f(t)-f(c))/(t-c) \leq 0$ → $f'(c) \leq 0$. For $t < c$, $(f(t)-f(c))/(t-c) \geq 0$ → $f'(c) \geq 0$. Thus $f'(c) = 0$.</div>
+    <button class="hbtn" onclick="H('p6sol')" style="border-color:var(--defbd);color:var(--ch6)">▸ Full Solution</button>
+    <div class="sol" id="p6sol">
+      <p><strong>Proof.</strong> Since $f$ is continuous on the compact set $[a,b]$, the EVT (Thm 4.16) guarantees $f$ attains its maximum $M = f(p)$ and minimum $m = f(q)$ for some $p, q \in [a,b]$.</p>
+      <p><em>Case 1:</em> $M = m = 0$. Then $f \equiv 0$ on $[a,b]$, and any $c \in (a,b)$ satisfies $f'(c) = 0$.</p>
+      <p><em>Case 2:</em> $M > 0$ or $m < 0$. Consider $M > 0$ (the case $m < 0$ is symmetric). Since $f(a) = f(b) = 0 < M$, the maximum is not attained at the endpoints. So $p \in (a,b)$. Since $f$ is differentiable at $p$ and $p$ is an interior maximum: for $t > p$ small, $\frac{f(t)-f(p)}{t-p} \leq 0$, so $f'(p) \leq 0$. For $t < p$ small, $\frac{f(t)-f(p)}{t-p} \geq 0$, so $f'(p) \geq 0$. Hence $f'(p) = 0$. Take $c = p$. $\square$</p>
+    </div>
+  </div></div>
+</div>
+
+</div>
+</div>
+
+<script>
+const tabM={ch4:'a4',ch5:'a5',ch6:'a6',quiz:'aq',prac:'ap'};
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.className='nt');
+  document.getElementById('page-'+n).classList.add('active');
+  const t=document.getElementById('nt'+n.replace('ch',''));
+  if(t&&tabM[n])t.classList.add(tabM[n]);
+  window.scrollTo(0,0);
+}
+function T(id){
+  const b=document.getElementById(id+'b');
+  const h=document.querySelector('#'+id+' .tch');
+  const o=b.classList.contains('open');
+  b.classList.toggle('open',!o);h.classList.toggle('open',!o);
+  if(!o){
+    const ps=b.querySelectorAll('.tp'),ts=b.querySelectorAll('.itab');
+    ps.forEach(p=>p.classList.remove('active'));ts.forEach(t=>t.classList.remove('active'));
+    if(ps[0])ps[0].classList.add('active');if(ts[0])ts[0].classList.add('active');
+  }
+}
+function ST(btn,cid,tid){
+  const b=document.getElementById(cid+'b');
+  b.querySelectorAll('.itab').forEach(t=>t.classList.remove('active'));
+  b.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const p=b.querySelector('[data-c="'+cid+'"][data-t="'+tid+'"]');
+  if(p)p.classList.add('active');
+}
+let sc=0,an=new Set();
+function ans(n,btn,r){
+  if(an.has(n))return;an.add(n);
+  const c=document.getElementById('qc'+n),fb=document.getElementById('qf'+n);
+  btn.classList.add(r==='C'?'correct':'wrong');
+  if(r==='C')sc++;
+  else c.querySelectorAll('.cbtn').forEach(b=>{if(b.getAttribute('onclick').includes("'C'"))b.classList.add('revealed');});
+  fb.classList.add('show');
+  c.querySelectorAll('.cbtn').forEach(b=>{b.style.cursor='default';b.onclick=null;});
+  const pct=Math.round(an.size/12*100);
+  document.getElementById('qpfill').style.width=pct+'%';
+  document.getElementById('qscore').textContent='Score: '+sc+' / '+an.size+' answered ('+(12-an.size)+' remaining)';
+}
+function H(id){document.getElementById(id).classList.toggle('show');}
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pfill').style.width=(h>0?window.scrollY/h*100:0)+'%';
+});
+function initAll(){document.getElementById('nt4').classList.add('a4');}
+</script>
+</body>
+</html>
